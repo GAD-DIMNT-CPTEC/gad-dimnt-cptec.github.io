@@ -13,7 +13,7 @@ if not re.fullmatch(r'[0-9a-f]{40}', args.commit):
 root = Path(__file__).resolve().parent.parent
 output = Path(args.output)
 output.mkdir(parents=True, exist_ok=True)
-for name in ['index.html', 'styles.css', 'theme.js', 'language.js', 'figures.js', 'visits.js', '.nojekyll']:
+for name in ['index.html', 'styles.css', 'theme.js', 'language.js', 'figures.js', 'visits.js', 'presentations.js', '.nojekyll']:
     shutil.copyfile(root / name, output / name)
 shutil.copytree(root / 'assets', output / 'assets', dirs_exist_ok=True)
 page = (output / 'index.html').read_text()
